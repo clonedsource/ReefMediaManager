@@ -1,8 +1,15 @@
 use gpui::{prelude::*, *};
 use gpui_platform::application;
 
+// .rs file used to scrape information from a DB with a key.
+mod media;
+#[allow(unused_imports)]
+use media::*;
+
 mod ui;
 use ui::ui_primitives::*;
+
+use tmdb_client::models::MovieDetails;
 
 struct Application {
     count: usize,
@@ -61,6 +68,9 @@ impl Render for Application {
 }
 
 fn main() {
+    // Maybe instead of building downwards, I should build upwards. Next time I work on this I need to actually just do this starting with directory processing.
+    let mut RMM: MediaManager = MediaManager::new("INSERT_KEY_HERE".to_string());
+    RMM.start(); // Begins the scraping process.
     application()
         .with_quit_mode(QuitMode::LastWindowClosed)
         .run(|cx: &mut App| {
