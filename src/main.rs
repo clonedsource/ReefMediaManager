@@ -101,12 +101,13 @@ impl Render for SetupWizard {
         let state = self.input_state.as_ref().unwrap();
         let path_box = div()
             .absolute()
-            .top(px(56.))
+            .pt(relative(0.02_f32))
+            .top(relative(0.02_f32))
             .left_0()
             .right_0()
             .flex()
             .justify_center()
-            .child(div().w(px(200.)).child(Input::new(&state)));
+            .child(div().w(relative(0.3_f32)).child(Input::new(&state)));
         div().size_full().child(top_label).child(path_box)
     }
 }

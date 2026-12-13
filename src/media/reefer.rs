@@ -12,10 +12,10 @@ pub struct Reefer {
 }
 
 impl Reefer {
-    pub fn new(cache_directory: PathBuf) -> Self {
+    pub fn new(cache_directory: PathBuf, media_paths: Option<Vec<PathBuf>>) -> Self {
         Self {
             cache_directory: cache_directory,
-            media_paths: Vec::new(),
+            media_paths: media_paths.unwrap_or_else(|| Vec::new()),
             max_depth: 5,
         }
     }
@@ -23,8 +23,10 @@ impl Reefer {
         self.media_paths.push(media_path);
         self
     }
-    pub fn add_media_paths(mut self, media_paths: &mut Vec<PathBuf>) -> Self {
-        self.media_paths.append(media_paths);
+    pub fn add_media_paths(mut self, media_paths: &Vec<PathBuf>) -> Self {
+        for media_path in media_paths.iter() {
+            self.media_paths.push(media_path.clone());
+        }
         self
     }
 
@@ -46,6 +48,7 @@ impl Reefer {
                 let Ok(_entry) = entry else {
                     continue;
                 };
+                // This should be where we do the scraping.
                 //println!("file name is: {:?}", entry.path());
             }
         }

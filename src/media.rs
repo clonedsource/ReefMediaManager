@@ -57,7 +57,7 @@ pub struct MediaManager {
 impl MediaManager {
     pub fn new() -> Self {
         Self {
-            reefer: Reefer::new(working_dir().unwrap()), // This can panic.
+            reefer: Reefer::new(working_dir().unwrap(), None), // This can panic.
         }
     }
     pub fn initialize(mut self) -> Result<(), anyhow::Error> {
