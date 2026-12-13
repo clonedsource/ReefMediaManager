@@ -9,7 +9,7 @@ use gpui_kit::{
 };
 use rayon::prelude::*;
 
-use std::{path::PathBuf, sync::RwLock};
+use std::path::PathBuf;
 
 mod media;
 #[allow(unused_imports)]
@@ -27,11 +27,11 @@ struct Application {
 
 impl Render for Application {
     fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let StrVec: Vec<String> = (0..self.count)
+        let strvec: Vec<String> = (0..self.count)
             .into_par_iter()
-            .map(|i| format!("count: {}", self.count))
+            .map(|_| format!("count: {}", self.count))
             .collect();
-        let LabVec: Vec<AnyElement> = StrVec
+        let labvec: Vec<AnyElement> = strvec
             .into_iter()
             .enumerate()
             .map(|(i, text)| Label::new(text).id(i).into_any_element())
@@ -54,7 +54,7 @@ impl Render for Application {
                     .h_16()
                     .bg(rgb(0xa0a0ff)),
             )
-            .children(LabVec)
+            .children(labvec)
     }
 }
 

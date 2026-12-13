@@ -1,8 +1,6 @@
-use anyhow::{Error, Result, anyhow, bail};
-use rayon::prelude::*;
-use std::{fs::ReadDir, path::PathBuf};
-use tmdb_client::models::MovieDetails;
-use tmdb_client::{apis::configuration::Configuration, *};
+use std::path::PathBuf;
+#[allow(unused_imports)]
+use tmdb_client::{apis::configuration::Configuration, models::MovieDetails, *};
 use walkdir::WalkDir;
 // todo! make this give back a struct called "reefer" which actually queries the media, but gives an Arc/Rc that main.rs can use to grab information.
 //
