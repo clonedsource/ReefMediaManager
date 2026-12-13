@@ -62,7 +62,7 @@ impl MediaManager {
     }
     pub fn initialize(mut self) -> Result<(), anyhow::Error> {
         create_folders()?; // Make sure they exist.
-        self.reefer = self.reefer.add_media_path(PathBuf::from(r"D:\Main\Porn"));
+        self.reefer = self.reefer.add_media_path(PathBuf::from(r""));
         self.reefer.scrape();
         Ok(())
     }
